@@ -85,16 +85,16 @@ const setup = () => {
     };
 
     const text = createText(canvas);
-    return { canvas, text, window };
+    return { text };
 };
 
 const update = (world) => {
-    const { text, canvas, textData } = world;
+    const { text } = world;
     text.handleInput();
 };
 
 const draw = (world) => {
-    const { text, font, canvas } = world;
+    const { text } = world;
     r.BeginDrawing();
     r.ClearBackground(r.GRAY);
     r.DrawRectangleRec(world.canvas, r.WHITE);
