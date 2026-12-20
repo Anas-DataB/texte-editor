@@ -29,7 +29,6 @@ const splitIncChunks = (word, width, font, fontSize, spacing) => {
 const textWrapper = (font, fontSize, spacing, text, width) => {
     const words = [...text.split("\n")].flatMap((line) => line.split(" "));
     const lines = [[]];
-
     for (const word of words) {
         if (canFit(lines, word, font, fontSize, spacing, width)) {
             lines[lines.length - 1].push(word);
