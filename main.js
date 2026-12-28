@@ -1,16 +1,16 @@
-const text = require("./text.js");
+const editor = require("./editor.js");
 
 function loop(world) {
-    while (text.running()) {
-        text.draw(world);
-        text.update(world);
+    while (editor.running()) {
+        editor.draw(world);
+        editor.update(world);
     }
 }
 
 function main() {
-    const world = text.setup();
+    const world = editor.setup();
     loop(world);
-    text.teardown();
+    editor.teardown();
 }
 
 main();
