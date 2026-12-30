@@ -40,7 +40,6 @@ const createText = (canvas) => {
                 cursor.moveTo(cursorPos.row, cursorPos.col + text.tabLength);
             }
             if (key) {
-                console.log(text.content);
                 text.content[cursorPos.row].splice(
                     cursorPos.col,
                     0,

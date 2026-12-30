@@ -52,7 +52,6 @@ const textWrapper = function (text, canvas, cursor) {
         const cursorPos = cursor.getPos();
         if (text.content[cursorPos.row] === rawLine) {
             cursor.moveTo(cursorPos.row + 1, chunks.at(-1).length);
-            console.log(cursor.getPos());
         }
         wrap.push(...chunks);
     }
