@@ -31,7 +31,6 @@ const draw = (world) => {
     const { text, cursor, canvas } = world;
     r.BeginDrawing();
     r.ClearBackground({ r: 34, g: 40, b: 58, a: 255 });
-    // r.DrawRectangleRec(world.canvas, r.WHITE);
     canvas.draw();
     text.draw();
     cursor.draw();

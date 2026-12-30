@@ -2,26 +2,26 @@ const r = require("raylib");
 const createCursor = function (text, canvas) {
     const position = { row: 0, col: 0 };
     const color = { r: 249, g: 212, b: 119, a: 255 };
-    const content = text.getContent();
+    const textConfig = text.get();
     const timer = {
         interval: 0,
         blinkRate: 0.5,
     };
     const getY = function () {
         const lineHeight = text.measureLine(position.row).height;
-        y = lineHeight * position.row + content.lineGap * position.row;
+        y = lineHeight * position.row + textConfig.lineGap * position.row;
         return y;
     };
 
     const getX = function () {
-        const words = content.data[position.row]
+        const words = textConfig.content[position.row]
             .slice(0, position.col)
             .reduce((acc, a) => acc + a, "");
         return r.MeasureTextEx(
-            content.font,
+            textConfig.font,
             words,
-            content.fontSize,
-            content.spacing,
+            textConfig.fontSize,
+            textConfig.spacing,
         ).x;
     };
     return {
@@ -38,18 +38,18 @@ const createCursor = function (text, canvas) {
                 position.row = Math.max(0, position.row - 1);
                 position.col = Math.min(
                     position.col,
-                    content.data[position.row].length,
+                    textConfig.content[position.row].length,
                 );
                 return;
             }
             if (r.IsKeyPressed(r.KEY_DOWN)) {
                 position.row = Math.min(
-                    content.data.length - 1,
+                    textConfig.content.length - 1,
                     position.row + 1,
                 );
                 position.col = Math.min(
                     position.col,
-                    content.data[position.row].length,
+                    textConfig.content[position.row].length,
                 );
                 return;
             }
@@ -64,25 +64,25 @@ const createCursor = function (text, canvas) {
                 const yDistance = mousePos.y - canvas.y;
 
                 const row = Math.floor(
-                    yDistance / (content.charHeight + content.lineGap),
+                    yDistance / (textConfig.charHeight + textConfig.lineGap),
                 );
 
-                const col = Math.floor(xDistance / content.charWidth);
+                const col = Math.floor(xDistance / textConfig.charWidth);
 
                 position.row = Math.max(
                     0,
-                    Math.min(content.data.length - 1, row),
+                    Math.min(textConfig.content.length - 1, row),
                 );
 
                 position.col = Math.max(
                     0,
-                    Math.min(content.data[position.row].length, col),
+                    Math.min(textConfig.content[position.row].length, col),
                 );
             }
         },
         moveRightByWord: function () {
             let start = cursorPos.col;
-            while (text.data[cursorPos.row][start] !== " " && start > 0) {
+            while (text.content[cursorPos.row][start] !== " " && start > 0) {
                 start--;
             }
             position.col = start;
@@ -95,7 +95,7 @@ const createCursor = function (text, canvas) {
             position.col = 0;
         },
         moveToEndLine: function () {
-            position.col = content.data[position.row].length;
+            position.col = textConfig.content[position.row].length;
         },
         moveLeft: function () {
             position.col = Math.max(0, position.col - 1);
@@ -130,8 +130,8 @@ const createCursor = function (text, canvas) {
             r.DrawRectangle(
                 canvas.x + coordinate.x,
                 canvas.y + coordinate.y,
-                content.spacing,
-                content.fontSize,
+                textConfig.spacing,
+                textConfig.fontSize,
                 color,
             );
         },

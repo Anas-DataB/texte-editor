@@ -65,7 +65,7 @@ const makeLine = function (rawLine) {
 const textWrapper = function (text, canvas, cursor) {
     const wrap = [];
     const { font, fontSize, spacing } = text;
-    for (const rawLine of text.data) {
+    for (const rawLine of text.content) {
         const line = makeLine(rawLine);
         if (canLineFit(line, font, fontSize, spacing, canvas.width)) {
             wrap.push(rawLine);

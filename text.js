@@ -6,7 +6,7 @@ const getLine = function (words) {
 
 const createText = (canvas) => {
     const text = {
-        data: [[]],
+        content: [[]],
         fontSize: 28,
         spacing: 2,
         font: r.LoadFont("asset/JetBrainsMono-Regular.ttf"),
@@ -37,11 +37,11 @@ const createText = (canvas) => {
             //     cursorPos.col === 0 &&
             //     cursorPos.row !== 0
             // ) {
-            //     if (text.data[cursorPos.row].length === 0) {
-            //         text.data.splice(cursorPos.row, 1);
+            //     if (text.content[cursorPos.row].length === 0) {
+            //         text.content.splice(cursorPos.row, 1);
             //     }
-            //     // if (text.data[cursorPos.row - 1].length === 0) {
-            //     //     text.data.splice(cursorPos.row - 1, 1);
+            //     // if (text.content[cursorPos.row - 1].length === 0) {
+            //     //     text.content.splice(cursorPos.row - 1, 1);
             //     //     cursor.moveUp();
             //     //     return;
             //     // }
@@ -50,17 +50,17 @@ const createText = (canvas) => {
             //     return;
             // }
             if (r.IsKeyPressed(r.KEY_ENTER)) {
-                const split = text.data[cursorPos.row].splice(cursorPos.col);
-                text.data.splice(cursorPos.row + 1, 0, split);
+                const split = text.content[cursorPos.row].splice(cursorPos.col);
+                text.content.splice(cursorPos.row + 1, 0, split);
                 cursor.StartFromNewLine();
             }
             if (r.IsKeyPressed(r.KEY_TAB)) {
                 const tab = " ".repeat(text.tabLength).split("");
-                text.data[cursorPos.row].splice(cursorPos.col, 0, ...tab);
+                text.content[cursorPos.row].splice(cursorPos.col, 0, ...tab);
                 cursor.moveTo(cursorPos.row, cursorPos.col + text.tabLength);
             }
             if (key) {
-                text.data[cursorPos.row].splice(
+                text.content[cursorPos.row].splice(
                     cursorPos.col,
                     0,
                     String.fromCharCode(key),
@@ -72,7 +72,7 @@ const createText = (canvas) => {
                     r.IsKeyDown(r.KEY_RIGHT_SUPER)) &&
                 r.IsKeyPressed(r.KEY_BACKSPACE)
             ) {
-                text.data[cursorPos.row].splice(0, cursorPos.col);
+                text.content[cursorPos.row].splice(0, cursorPos.col);
                 cursor.moveToStartLine();
                 return;
             }
@@ -85,42 +85,42 @@ const createText = (canvas) => {
 
                 while (
                     (start > 0 &&
-                        text.data[cursorPos.row][start - 1] === " ") ||
-                    text.data[cursorPos.row][start - 1] === ","
+                        text.content[cursorPos.row][start - 1] === " ") ||
+                    text.content[cursorPos.row][start - 1] === ","
                 ) {
                     start--;
                 }
 
                 while (
                     start > 0 &&
-                    text.data[cursorPos.row][start - 1] !== " " &&
-                    text.data[cursorPos.row][start - 1] !== ","
+                    text.content[cursorPos.row][start - 1] !== " " &&
+                    text.content[cursorPos.row][start - 1] !== ","
                 ) {
                     start--;
                 }
                 let count = cursorPos.col - start;
 
-                text.data[cursorPos.row].splice(start, count);
+                text.content[cursorPos.row].splice(start, count);
                 cursor.moveTo(cursorPos.row, start);
                 return;
             }
             if (r.IsKeyPressed(r.KEY_BACKSPACE)) {
                 if (cursorPos.row == 0 && cursorPos.col === 0) return;
                 if (cursorPos.col === 0) {
-                    const [split] = text.data.splice(cursorPos.row, 1);
+                    const [split] = text.content.splice(cursorPos.row, 1);
                     cursor.moveUp();
                     cursor.moveToEndLine();
                     const updateCursorPos = cursor.getPos();
-                    text.data[updateCursorPos.row].push(...split);
+                    text.content[updateCursorPos.row].push(...split);
                     return;
                 }
-                text.data[cursorPos.row].splice(cursorPos.col - 1, 1);
+                text.content[cursorPos.row].splice(cursorPos.col - 1, 1);
                 cursor.moveLeft();
                 return;
             }
         },
         measureLine: function (lineNumber) {
-            const line = getLine(text.data[lineNumber]);
+            const line = getLine(text.content[lineNumber]);
             const { x: width, y: height } = r.MeasureTextEx(
                 text.font,
                 line,
@@ -130,16 +130,16 @@ const createText = (canvas) => {
             return { width, height };
         },
         wrap: function (cursor) {
-            text.data.splice(
+            text.content.splice(
                 0,
-                text.data.length,
+                text.content.length,
                 ...textWrapper(text, canvas, cursor),
             );
         },
         draw: function () {
             let x = canvas.x;
             let y = canvas.y;
-            text.data.forEach((line) => {
+            text.content.forEach((line) => {
                 const content = line.reduce((acc, a) => acc + a, "");
                 r.DrawTextEx(
                     text.font,
@@ -158,7 +158,7 @@ const createText = (canvas) => {
                     ).y + text.lineGap;
             });
         },
-        getContent: function () {
+        get: function () {
             return { ...text };
         },
     };
