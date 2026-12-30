@@ -1,6 +1,6 @@
 const r = require("raylib");
 const createCanvas = function (width, height) {
-    const margin = 10;
+    const padding = 10;
 
     const canvas = {
         x: width * 0.1,
@@ -17,10 +17,10 @@ const createCanvas = function (width, height) {
         },
         getContentArea: function () {
             return {
-                x: canvas.x + margin,
-                y: canvas.y + margin,
-                width: canvas.width - margin * 2,
-                height: canvas.height - margin * 2,
+                x: canvas.x + padding,
+                y: canvas.y + padding,
+                width: canvas.width - padding * 2,
+                height: canvas.height - padding * 2,
             };
         },
         draw: function () {

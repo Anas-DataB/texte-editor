@@ -8,8 +8,8 @@ const createCursor = function (text, canvas) {
         blinkRate: 0.5,
     };
     const getY = function () {
-        const lineHeight = text.measureLine(position.row).height;
-        y = lineHeight * position.row + textConfig.lineGap * position.row;
+        const lineHeight = textConfig.charHeight;
+        const y = lineHeight * position.row + textConfig.lineGap * position.row;
         return y;
     };
 
@@ -87,7 +87,7 @@ const createCursor = function (text, canvas) {
             }
             position.col = start;
         },
-        StartFromNewLine: function () {
+        startFromNewLine: function () {
             position.col = 0;
             position.row += 1;
         },
@@ -119,7 +119,6 @@ const createCursor = function (text, canvas) {
         draw: function () {
             const dt = r.GetFrameTime();
             timer.interval += dt;
-
             if (timer.interval >= timer.blinkRate) {
                 timer.interval = 0;
                 color.a = color.a === 255 ? 0 : 255;

@@ -15,44 +15,24 @@ const createText = (canvas) => {
         color: { r: 216, g: 222, b: 234, a: 255 },
         tabLength: 4,
     };
-    text.charHeight = r.MeasureTextEx(
+    const charSize = r.MeasureTextEx(
         text.font,
         "M",
         text.fontSize,
         text.spacing,
-    ).y;
-    text.charWidth = r.MeasureTextEx(
-        text.font,
-        "M",
-        text.fontSize,
-        text.spacing,
-    ).x;
+    );
+    text.charHeight = charSize.y;
+    text.charWidth = charSize.x;
 
     return {
         handleInput: function (cursor) {
             const cursorPos = cursor.getPos();
             const key = r.GetCharPressed();
-            // if (
-            //     r.IsKeyPressed(r.KEY_BACKSPACE) &&
-            //     cursorPos.col === 0 &&
-            //     cursorPos.row !== 0
-            // ) {
-            //     if (text.content[cursorPos.row].length === 0) {
-            //         text.content.splice(cursorPos.row, 1);
-            //     }
-            //     // if (text.content[cursorPos.row - 1].length === 0) {
-            //     //     text.content.splice(cursorPos.row - 1, 1);
-            //     //     cursor.moveUp();
-            //     //     return;
-            //     // }
-            //     cursor.moveUp();
-            //     cursor.moveToEndLine();
-            //     return;
-            // }
             if (r.IsKeyPressed(r.KEY_ENTER)) {
                 const split = text.content[cursorPos.row].splice(cursorPos.col);
                 text.content.splice(cursorPos.row + 1, 0, split);
-                cursor.StartFromNewLine();
+                cursor.startFromNewLine();
+                return;
             }
             if (r.IsKeyPressed(r.KEY_TAB)) {
                 const tab = " ".repeat(text.tabLength).split("");
@@ -60,12 +40,14 @@ const createText = (canvas) => {
                 cursor.moveTo(cursorPos.row, cursorPos.col + text.tabLength);
             }
             if (key) {
+                console.log(text.content);
                 text.content[cursorPos.row].splice(
                     cursorPos.col,
                     0,
                     String.fromCharCode(key),
                 );
                 cursor.moveRight();
+                return;
             }
             if (
                 (r.IsKeyDown(r.KEY_LEFT_SUPER) ||
